@@ -19,8 +19,13 @@ local live = {} -- player -> runtime state { lastTap, feathers = {id -> t}, last
 Game.live = live
 Game.now = function() return os.time() end
 
-local function grantCoins(_, d, amount)
-	d.coins = d.coins + math.floor(amount * Util.coinMultiplier(d) + 0.5)
+local function grantCoins(player, d, amount)
+	-- small amounts (0.2 a tap early on) add up instead of rounding away to nothing
+	local l = live[player]
+	local exact = amount * Util.coinMultiplier(d) + (l and l.coinCarry or 0)
+	local whole = math.floor(exact)
+	if l then l.coinCarry = exact - whole end
+	d.coins = d.coins + whole
 end
 
 local function addPower(player, d, amount)
@@ -412,7 +417,7 @@ Net.on("ClaimDaily", 1, 2, function(player)
 	end
 	d.daily.day = day
 	d.daily.last = now
-	Net.fx(player, "reward", { title = "Day " .. day .. " reward", coins = r.coins and r.coins * scale or nil, gems = r.gems, text = r.label })
+	Net.fx(player, "reward", { title = "Day " .. day .. " reward", coins = r.coins and r.coins * scale or nil, gems = r.gems, text = (r.boost or r.wing) and r.label or nil })
 	changed(player, d)
 end)
 

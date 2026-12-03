@@ -437,7 +437,8 @@ function Inst:FindFirstChildOfClass(cn)
 	for _, c in ipairs(self._children) do if c.ClassName == cn then return c end end
 	return nil
 end
-function Inst:WaitForChild(name)
+function Inst:WaitForChild(name, timeout)
+	if timeout then return self:FindFirstChild(name) end
 	local c = self:FindFirstChild(name)
 	if not c then error("WaitForChild would hang: " .. self.Name .. "." .. name, 2) end
 	return c

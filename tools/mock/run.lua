@@ -177,6 +177,8 @@ _ = CAS
 local UIS = game:GetService("UserInputService")
 UIS._props.TouchEnabled = false
 function Inst:SetCoreGuiEnabled() end
+function Inst:GetMouseLocation() return Vector2.new(5, 5) end
+function Inst:GetGuiInset() return Vector2.new(0, 58), Vector2.new(0, 0) end
 function Inst:GetPlayingAnimationTracks() return {} end
 function Inst:ChangeState(s) self._props.State = s end
 function Inst:Disconnect() end
@@ -451,7 +453,8 @@ local function runScript(s)
 end
 
 -- go -----------------------------------------------------------------------------------------------------------------
-print("== server boot")
+print("== server boot (the player is already in the game, as in Studio Play)")
+spawnCharacter(player)
 local t0 = os.time()
 for _, s in ipairs(scripts) do if s.ClassName == "Script" then runScript(s) end end
 for _ = 1, 600 do
@@ -476,8 +479,6 @@ for _, h in ipairs(RunService.Heartbeat.handlers) do if h then stepConnected = t
 check(stepConnected, "server listens to Heartbeat")
 
 print("== player joins")
-Players.PlayerAdded:Fire(player)
-spawnCharacter(player)
 run(0.5)
 local d = Data.get(player)
 check(d ~= nil, "profile loaded")
@@ -517,6 +518,7 @@ for _ = 1, 60 do
 end
 check(d.wp >= 60, "training raises Wing Power (" .. d.wp .. ")")
 check(d.stats.taps >= 55, "taps counted (" .. d.stats.taps .. ")")
+check(d.coins >= 10, "training earns coins (" .. d.coins .. ")")
 check((R.fxCount.gain or 0) > 50, "gain effects reach the client")
 check(d.tutorial >= 1, "tutorial advanced")
 -- spam: 50 trains in one frame are rate limited
@@ -756,6 +758,27 @@ for _, key in ipairs({ "wings", "pets", "shop", "upgrades", "rebirth", "worlds",
 	if okOpen and panel and panel.Visible then opened = opened + 1 else print("    panel " .. key .. ": " .. tostring(errOpen)) end
 end
 check(opened == 10, "all 10 menu panels open (" .. opened .. ")")
+-- a real mouse click: press (InputBegan) then release (Activated) must toggle exactly once
+local wingsFace
+for _, x in ipairs(gui.Hud:GetDescendants()) do
+	local cap = x.ClassName == "ImageButton" and x.Parent:FindFirstChildOfClass("TextLabel")
+	if cap and cap._props.Text == "Wings" then wingsFace = x end
+end
+local function realClick(btn)
+	btn.InputBegan:Fire({ UserInputType = Enum.UserInputType.MouseButton1 })
+	btn.Activated:Fire()
+	run(0.3)
+end
+realClick(wingsFace)
+check(gui.wings.Visible, "a press + release opens a panel once")
+realClick(wingsFace)
+check(not gui.wings.Visible, "the next click closes it")
+local gamepadOnly = wingsFace
+gamepadOnly.Activated:Fire()
+run(0.3)
+check(gui.wings.Visible, "gamepad Activated alone still works")
+gamepadOnly.Activated:Fire()
+run(0.3)
 -- egg panel from walking up
 local egg1
 for _, e in ipairs(Map.eggs) do if e.world == 1 then egg1 = e break end end

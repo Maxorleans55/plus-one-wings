@@ -36,6 +36,13 @@ function K.text(parent, props)
 end
 
 -- a chunky button: coloured gradient face, navy outline, darker "base" under it for depth
+-- Fires fn when a button is clicked (mouse, touch or gamepad). It acts on release, once the press is over, so a
+-- button that hides itself or its panel never leaves Roblox holding a "pressed" button that eats the next click.
+-- (Panels are also built so no button is ever nested inside another button: see UI:panel.)
+function K.press(btn, fn)
+	btn.Activated:Connect(fn)
+end
+
 function K.button(parent, text, color, props)
 	local holder = new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromOffset(160, 52) }, parent)
 	for k, v in pairs(props or {}) do holder[k] = v end
@@ -54,7 +61,7 @@ function K.button(parent, text, color, props)
 	face.MouseButton1Up:Connect(function() K.tween(face, 0.08, { Position = UDim2.fromOffset(0, 0) }) end)
 	local api = { holder = holder, face = face, label = label }
 	function api.onClick(fn)
-		face.Activated:Connect(function()
+		K.press(face, function()
 			if api.disabled then return end
 			if K.onClick then K.onClick() end
 			fn()

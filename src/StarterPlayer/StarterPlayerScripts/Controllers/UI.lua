@@ -22,13 +22,13 @@ local WHITE = Color3.new(1, 1, 1)
 function UI.new(ctx)
 	local self = setmetatable({ ctx = ctx, panels = {}, open = nil, shown = { wp = 0, coins = 0, gems = 0 } }, UI)
 	local player = Players.LocalPlayer
-	local gui = new("ScreenGui", { Name = "WingsUI", ResetOnSpawn = false, IgnoreGuiInset = true, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, player:WaitForChild("PlayerGui"))
+	local gui = new("ScreenGui", { Name = "WingsUI", ResetOnSpawn = false, IgnoreGuiInset = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, player:WaitForChild("PlayerGui"))
 	self.gui = gui
 	self.scale = new("UIScale", {}, gui)
 	local function rescale()
 		local cam = Workspace.CurrentCamera
 		local v = cam and cam.ViewportSize or Vector2.new(1280, 760)
-		self.scale.Scale = math.clamp(math.min(v.X / 1280, v.Y / 760), 0.55, 1.25)
+		self.scale.Scale = math.clamp(math.min(v.X / 1280, v.Y / 760), 0.4, 1.25)
 		self.mobile = v.X < 900
 	end
 	rescale()
@@ -45,7 +45,7 @@ function UI:buildHud()
 	local hud = new("Frame", { Name = "Hud", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false }, self.gui)
 	self.hud = hud
 	-- Wing Power, top centre
-	local card = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 12), Size = UDim2.fromOffset(330, 78), BackgroundColor3 = WHITE }, hud)
+	local card = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 6), Size = UDim2.fromOffset(330, 78), BackgroundColor3 = WHITE }, hud)
 	K.corner(card, 24)
 	K.stroke(card, P.Navy, 3.5)
 	K.gradient(card, WHITE, Color3.fromHex("E3F2FF"), 90)
@@ -56,7 +56,7 @@ function UI:buildHud()
 	self.powerCard = card
 	self.powerScale = new("UIScale", {}, card)
 	-- chips under it: multiplier, pad, boost
-	local chips = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 96), Size = UDim2.fromOffset(420, 30), BackgroundTransparency = 1 }, hud)
+	local chips = new("Frame", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 90), Size = UDim2.fromOffset(420, 30), BackgroundTransparency = 1 }, hud)
 	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 8) }, chips)
 	local function chip(color)
 		local c = new("Frame", { Size = UDim2.fromOffset(120, 28), BackgroundColor3 = color, AutomaticSize = Enum.AutomaticSize.X }, chips)
@@ -70,7 +70,7 @@ function UI:buildHud()
 	self.padChip, self.padText = chip(P.Mint)
 	self.boostChip, self.boostText = chip(P.Magenta)
 	-- player card, top left
-	local pc = new("Frame", { Position = UDim2.fromOffset(12, 12), Size = UDim2.fromOffset(280, 92), BackgroundColor3 = P.Navy, BackgroundTransparency = 0.15 }, hud)
+	local pc = new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 12, 1, -12), Size = UDim2.fromOffset(280, 92), BackgroundColor3 = P.Navy, BackgroundTransparency = 0.15 }, hud)
 	K.corner(pc, 18)
 	K.stroke(pc, WHITE, 2)
 	local thumb = new("ImageLabel", { BackgroundColor3 = P.Sky, Size = UDim2.fromOffset(64, 64), Position = UDim2.fromOffset(12, 14) }, pc)
@@ -83,14 +83,15 @@ function UI:buildHud()
 	self.wingText = K.text(pc, { Text = "", Font = K.body, TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -96, 0, 18), Position = UDim2.fromOffset(86, 36) })
 	self.infoText = K.text(pc, { Text = "", Font = K.body, TextColor3 = Color3.fromHex("BFD4F2"), TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -96, 0, 16), Position = UDim2.fromOffset(86, 60) })
 	-- currencies, top right
-	local cur = new("Frame", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = UDim2.fromOffset(190, 160), BackgroundTransparency = 1 }, hud)
+	local cur = new("Frame", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 8), Size = UDim2.fromOffset(190, 160), BackgroundTransparency = 1 }, hud)
 	new("UIListLayout", { Padding = UDim.new(0, 10), HorizontalAlignment = Enum.HorizontalAlignment.Right }, cur)
 	local _, coins = K.pill(cur, "$", P.Gold)
 	local _, gems = K.pill(cur, "◆", P.Magenta)
 	local _, reb = K.pill(cur, "★", Color3.fromHex("A855F7"))
 	self.coinText, self.gemText, self.rebirthText = coins, gems, reb
 	-- side menu, left
-	local menu = new("Frame", { Position = UDim2.fromOffset(12, 120), Size = UDim2.fromOffset(160, 470), BackgroundTransparency = 1 }, hud)
+	-- left edge, below the Roblox chat window (which sits top-left and would take the clicks)
+	local menu = new("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 12, 0.5, 70), Size = UDim2.fromOffset(240, 372), BackgroundTransparency = 1 }, hud)
 	new("UIGridLayout", { CellSize = UDim2.fromOffset(74, 86), CellPadding = UDim2.fromOffset(8, 6), SortOrder = Enum.SortOrder.LayoutOrder }, menu)
 	self.badges = {}
 	local items = {
@@ -104,7 +105,7 @@ function UI:buildHud()
 		local holder, face, badge = K.iconButton(menu, it[2], it[3], it[4], it[5])
 		holder.LayoutOrder = i
 		self.badges[it[1]] = badge
-		face.Activated:Connect(function()
+		K.press(face, function()
 			if K.onClick then K.onClick() end
 			self:toggle(it[1])
 		end)
@@ -144,8 +145,11 @@ end
 
 -- panels ------------------------------------------------------------------------------------------------------
 function UI:panel(key, title, color)
-	local dim = new("TextButton", { Name = key, Text = "", AutoButtonColor = false, BackgroundColor3 = P.Ink, BackgroundTransparency = 0.45, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 5 }, self.gui)
-	local box = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromOffset(760, 520), BackgroundColor3 = P.Panel, ZIndex = 5 }, dim)
+	-- the backdrop is a sibling of the box, never a parent of its buttons: a hidden button with buttons nested
+	-- inside it keeps Roblox's "pressed" state and swallows the next click anywhere on screen
+	local dim = new("Frame", { Name = key, Active = true, BackgroundColor3 = P.Ink, BackgroundTransparency = 0.45, Size = UDim2.fromScale(1, 1), Visible = false, ZIndex = 5 }, self.gui)
+	local backdrop = new("TextButton", { Name = "Backdrop", Text = "", AutoButtonColor = false, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 5 }, dim)
+	local box = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromOffset(760, 520), BackgroundColor3 = P.Panel, ZIndex = 6 }, dim)
 	K.corner(box, 26)
 	K.stroke(box, P.Navy, 4)
 	local head = new("Frame", { Size = UDim2.new(1, 0, 0, 64), BackgroundColor3 = color, ZIndex = 5 }, box)
@@ -159,7 +163,10 @@ function UI:panel(key, title, color)
 	close.onClick(function() self:close() end)
 	local body = new("Frame", { Name = "Body", Position = UDim2.fromOffset(18, 78), Size = UDim2.new(1, -36, 1, -94), BackgroundTransparency = 1, ZIndex = 5 }, box)
 	local scale = new("UIScale", {}, box)
-	dim.Activated:Connect(function() self:close() end)
+	-- clicking the dark backdrop (outside the box) closes the panel
+	K.press(backdrop, function()
+		if self.open == key then self:close() end
+	end)
 	box.Active = true
 	local p = { dim = dim, box = box, body = body, scale = scale }
 	self.panels[key] = p
@@ -365,7 +372,7 @@ function UI:draw_wings(body, S)
 		elseif not owned then
 			zt(c, { Text = "🔒", Size = UDim2.fromOffset(26, 26), Position = UDim2.fromOffset(6, 6) })
 		end
-		b.Activated:Connect(function()
+		K.press(b, function()
 			if K.onClick then K.onClick() end
 			showDetail(w)
 		end)
@@ -648,8 +655,8 @@ end
 
 -- a yes/no dialog
 function UI:confirm(title, text, yes)
-	local dim = new("TextButton", { Text = "", AutoButtonColor = false, BackgroundColor3 = P.Ink, BackgroundTransparency = 0.35, Size = UDim2.fromScale(1, 1), ZIndex = 20 }, self.gui)
-	local box = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(440, 230), BackgroundColor3 = P.Panel, ZIndex = 20 }, dim)
+	local dim = new("Frame", { Active = true, BackgroundColor3 = P.Ink, BackgroundTransparency = 0.35, Size = UDim2.fromScale(1, 1), ZIndex = 20 }, self.gui)
+	local box = new("Frame", { Active = true, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(440, 230), BackgroundColor3 = P.Panel, ZIndex = 20 }, dim)
 	K.corner(box, 22)
 	K.stroke(box, P.Navy, 4)
 	local t = K.text(box, { Text = title, Font = K.font, Size = UDim2.new(1, -30, 0, 40), Position = UDim2.fromOffset(15, 16) })
@@ -662,8 +669,12 @@ function UI:confirm(title, text, yes)
 		b.face.ZIndex = 21
 		b.label.ZIndex = 22
 	end
-	y.onClick(function() dim:Destroy() yes() end)
-	n.onClick(function() dim:Destroy() end)
+	local function done()
+		dim.Visible = false
+		task.delay(0.2, function() dim:Destroy() end)
+	end
+	y.onClick(function() done() yes() end)
+	n.onClick(done)
 end
 
 -- overlays: toasts, floating +1, unlocks, hatching, rewards, race ------------------------------------------------
@@ -679,7 +690,7 @@ function UI:buildOverlays()
 	self.race = race
 	self.big = K.text(self.gui, { Font = K.font, TextColor3 = P.Gold, TextStrokeTransparency = 0, TextStrokeColor3 = P.Navy, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromOffset(500, 160), Visible = false, ZIndex = 35 })
 	-- loading and menu
-	local load = new("Frame", { BackgroundColor3 = P.Sky, Size = UDim2.fromScale(1, 1), ZIndex = 50 }, self.gui)
+	local load = new("Frame", { BackgroundColor3 = P.Sky, Position = UDim2.fromOffset(0, -160), Size = UDim2.new(1, 0, 1, 160), ZIndex = 50 }, self.gui)
 	K.gradient(load, Color3.fromHex("8FD3FF"), P.SkyDeep, 90)
 	local logo = K.text(load, { Text = "+1 WINGS", Font = K.font, TextColor3 = WHITE, TextStrokeTransparency = 0, TextStrokeColor3 = P.Navy, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.38), Size = UDim2.fromOffset(640, 150), ZIndex = 51 })
 	self.logoScale = new("UIScale", {}, logo)

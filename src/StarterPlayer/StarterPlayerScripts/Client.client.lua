@@ -22,6 +22,18 @@ local remotes = ReplicatedStorage:WaitForChild("WingsRemotes")
 local Action, StateEvent, FxEvent, Query = remotes.Action, remotes.State, remotes.Fx, remotes.Query
 
 pcall(function() StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false) end)
+-- ask for the chat window in the bottom-right corner (not every chat version honours it; the menu also sits
+-- below the chat area so its buttons are never covered)
+task.spawn(function()
+	local TextChatService = game:GetService("TextChatService")
+	local window = TextChatService:WaitForChild("ChatWindowConfiguration", 10)
+	if window then
+		pcall(function()
+			window.HorizontalAlignment = Enum.HorizontalAlignment.Right
+			window.VerticalAlignment = Enum.VerticalAlignment.Bottom
+		end)
+	end
+end)
 
 local S -- the latest snapshot from the server
 local function send(name, ...) Action:FireServer(name, ...) end
@@ -74,7 +86,7 @@ ui.upBtn.face.MouseButton1Up:Connect(function() Flight.touchVertical = 0 end)
 ui.downBtn.face.MouseButton1Down:Connect(function() Flight.touchVertical = -1 end)
 ui.downBtn.face.MouseButton1Up:Connect(function() Flight.touchVertical = 0 end)
 
--- input: E / gamepad X to train (hold to keep training), F / gamepad Y to fly, Escape closes panels
+-- input: E / gamepad X to train (hold to keep training), F / gamepad Y to fly, gamepad Back closes panels
 local trainHeld = false
 ContextActionService:BindAction("WingsTrain", function(_, state)
 	trainHeld = state == Enum.UserInputState.Begin
@@ -87,7 +99,7 @@ ContextActionService:BindAction("WingsFly", function(_, state)
 end, false, Enum.KeyCode.F, Enum.KeyCode.ButtonY)
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed then return end
-	if input.KeyCode == Enum.KeyCode.Escape or input.KeyCode == Enum.KeyCode.ButtonSelect then ui:close() end
+	if input.KeyCode == Enum.KeyCode.ButtonSelect then ui:close() end
 end)
 -- holding the on-screen TRAIN button keeps training too
 local buttonHeld = false

@@ -228,8 +228,12 @@ local function onJoin(player)
 	Data.changed(player)
 end
 
-Players.PlayerAdded:Connect(onJoin)
-for _, p in ipairs(Players:GetPlayers()) do task.spawn(onJoin, p) end
+-- called once every service has registered its onLoaded hook, so players who joined while the
+-- server was still building the map are set up exactly like everyone else
+function Data.start()
+	Players.PlayerAdded:Connect(onJoin)
+	for _, p in ipairs(Players:GetPlayers()) do task.spawn(onJoin, p) end
+end
 
 Players.PlayerRemoving:Connect(function(player)
 	Data.save(player, true)
