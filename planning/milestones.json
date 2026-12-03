@@ -1,0 +1,20 @@
+[
+  {
+    "title": "v0.1.0 - Core simulator (MVP)",
+    "description": "Shipped: +1 training, 16 wings, flight, 8 sky worlds, pets and eggs, upgrades, rebirth, quests, daily rewards, multiplayer ring races, leaderboards, saving with session locks, server-side anti-cheat, full UI, CI with a mock-engine play-through.",
+    "due_on": "2026-12-02T23:59:59Z",
+    "state": "closed"
+  },
+  {
+    "title": "v0.2.0 - University of Ghana Campus World",
+    "description": "World 9 'Legon': the University of Ghana campus as a flyable sky island with its landmarks, egg and pets, a campus race and campus quests. Owned by the co-developer; see the epic issue.",
+    "due_on": "2027-01-31T23:59:59Z",
+    "state": "open"
+  },
+  {
+    "title": "v0.3.0 - Launch readiness",
+    "description": "Everything needed to publish publicly: uploaded sounds, real game pass and product ids, saving and leaderboards verified on a published place, mobile layout pass, CI upkeep.",
+    "due_on": "2027-02-28T23:59:59Z",
+    "state": "open"
+  }
+]

@@ -1,0 +1,35 @@
+name: Feature request
+description: Propose new gameplay, content or tooling
+title: "[Feature] "
+labels: ["type: feature"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping shape +1 Wings. Describe the player-facing outcome first, then the implementation.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What should players (or developers) be able to do that they can't today?
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      description: A checklist of the work, including the files you expect to touch.
+      placeholder: "- [ ] Add ... to Config.lua\n- [ ] ..."
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How a reviewer can tell it's done.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [world-map, server, client-ui, gameplay, audio-art, ci-tooling]
+    validations:
+      required: true

@@ -5,6 +5,9 @@ through eight sky worlds, race other players through rings, hatch pets and rebir
 
 Everything is code: the map, the wings, the pets and the UI are built by scripts, so the whole game lives in `src/`.
 
+**Status:** v0.1.0 (core simulator) shipped. Next: **v0.2.0, the University of Ghana campus world** ([roadmap](docs/ROADMAP.md)).
+Maintained by [SecureDatabase-Inc](https://github.com/SecureDatabase-Inc). Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md) and pick an issue from the current milestone.
+
 ## Play it
 
 1. Download **`PlusOneWings.rbxlx`** from this repo (GitHub Actions rebuilds it on every push).
@@ -61,3 +64,4 @@ Or sync live into Studio with [Rojo](https://rojo.space) using `default.project.
 | `src/StarterPlayer/StarterPlayerScripts` | `Client` plus `Controllers/` `UI`, `Kit`, `Flight`, `Visuals` |
 | `tools/` | mock engine and play-through test, place builder |
 | `assets/sfx` | 23 original sound effects and their generator |
+| `planning` | Labels, milestones and planned issues as code, applied by `tools/github/bootstrap.ps1` |

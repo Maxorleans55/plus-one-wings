@@ -1,0 +1,30 @@
+[
+  { "name": "type: epic", "color": "3E4B9E", "description": "Tracks a group of related issues" },
+  { "name": "type: feature", "color": "1D76DB", "description": "New gameplay, content or capability" },
+  { "name": "type: bug", "color": "D73A4A", "description": "Something isn't working as intended" },
+  { "name": "type: chore", "color": "C5DEF5", "description": "Maintenance, tooling or configuration" },
+  { "name": "type: docs", "color": "0075CA", "description": "Documentation and design specs" },
+  { "name": "type: test", "color": "BFD4F2", "description": "Tests and the mock engine" },
+
+  { "name": "area: world-map", "color": "0E8A16", "description": "Map.lua: islands, landmarks, portals, feathers" },
+  { "name": "area: server", "color": "5319E7", "description": "Server services: Game, Data, Race, Net" },
+  { "name": "area: client-ui", "color": "FBCA04", "description": "HUD, panels, Kit, Flight, Visuals" },
+  { "name": "area: gameplay", "color": "F9D0C4", "description": "Config, balance and progression" },
+  { "name": "area: audio-art", "color": "D4C5F9", "description": "Sound effects, music, icons and models" },
+  { "name": "area: ci-tooling", "color": "EDEDED", "description": "GitHub Actions, place builder, mock engine" },
+
+  { "name": "priority: P0", "color": "B60205", "description": "Critical: blocks the release" },
+  { "name": "priority: P1", "color": "D93F0B", "description": "High: needed for the milestone" },
+  { "name": "priority: P2", "color": "FBCA04", "description": "Normal" },
+  { "name": "priority: P3", "color": "C2E0C6", "description": "Low: nice to have" },
+
+  { "name": "size: S", "color": "E6F4EA", "description": "Up to half a day" },
+  { "name": "size: M", "color": "C2E0C6", "description": "One to two days" },
+  { "name": "size: L", "color": "8FD19E", "description": "Three days or more: consider splitting" },
+
+  { "name": "status: blocked", "color": "000000", "description": "Waiting on another issue or decision" },
+  { "name": "status: needs-review", "color": "0E8A16", "description": "Pull request open, waiting for review" },
+
+  { "name": "good first issue", "color": "7057FF", "description": "Small and well defined: good for a new contributor" },
+  { "name": "help wanted", "color": "008672", "description": "Open for a contributor to pick up" }
+]

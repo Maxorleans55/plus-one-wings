@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .env
 assets/sfx/out/
+*.rbxlx.lock
+tools/github/bootstrap.log
