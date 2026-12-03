@@ -1,0 +1,140 @@
+[
+ {
+  "name": "ui_click",
+  "description": "UI button press: soft plastic pop",
+  "seconds": 0.07,
+  "loop": false
+ },
+ {
+  "name": "ui_hover",
+  "description": "UI hover: tiny tick (quiet)",
+  "seconds": 0.07,
+  "loop": false
+ },
+ {
+  "name": "power_gain",
+  "description": "+1 Wing Power: quick rising glassy blip with an airy puff",
+  "seconds": 0.87,
+  "loop": false
+ },
+ {
+  "name": "train_hit",
+  "description": "Training action: soft thump with a lift",
+  "seconds": 0.3,
+  "loop": false
+ },
+ {
+  "name": "coin",
+  "description": "Coin pickup: two-note ping",
+  "seconds": 0.97,
+  "loop": false
+ },
+ {
+  "name": "feather",
+  "description": "Feather collected: airy sparkle",
+  "seconds": 1.21,
+  "loop": false
+ },
+ {
+  "name": "wing_flap",
+  "description": "Wing flap: deep whoomp of air and a rustle",
+  "seconds": 0.6,
+  "loop": false
+ },
+ {
+  "name": "whoosh",
+  "description": "Take-off / dash whoosh",
+  "seconds": 0.89,
+  "loop": false
+ },
+ {
+  "name": "wind_loop",
+  "description": "Flying wind (seamless 8 s loop)",
+  "seconds": 8.0,
+  "loop": true
+ },
+ {
+  "name": "ring",
+  "description": "Race ring: rising shwing and sparkle",
+  "seconds": 1.43,
+  "loop": false
+ },
+ {
+  "name": "unlock",
+  "description": "Unlock: rising bell arpeggio",
+  "seconds": 2.01,
+  "loop": false
+ },
+ {
+  "name": "wing_evolve",
+  "description": "New wing stage: riser into a big bright chord",
+  "seconds": 3.26,
+  "loop": false
+ },
+ {
+  "name": "egg_hatch",
+  "description": "Egg hatch: three cracks, a pop and a chime",
+  "seconds": 2.12,
+  "loop": false
+ },
+ {
+  "name": "rebirth",
+  "description": "Rebirth: long riser into a deep shining chord",
+  "seconds": 3.88,
+  "loop": false
+ },
+ {
+  "name": "victory",
+  "description": "Victory fanfare",
+  "seconds": 2.53,
+  "loop": false
+ },
+ {
+  "name": "countdown",
+  "description": "Race countdown beep",
+  "seconds": 0.95,
+  "loop": false
+ },
+ {
+  "name": "race_go",
+  "description": "Race GO!",
+  "seconds": 1.11,
+  "loop": false
+ },
+ {
+  "name": "purchase",
+  "description": "Upgrade or purchase",
+  "seconds": 1.1,
+  "loop": false
+ },
+ {
+  "name": "deny",
+  "description": "Not enough coins / locked",
+  "seconds": 0.31,
+  "loop": false
+ },
+ {
+  "name": "notify",
+  "description": "Notification / quest complete",
+  "seconds": 1.36,
+  "loop": false
+ },
+ {
+  "name": "daily_claim",
+  "description": "Daily reward: shower of coins",
+  "seconds": 2.03,
+  "loop": false
+ },
+ {
+  "name": "land",
+  "description": "Landing thump",
+  "seconds": 0.3,
+  "loop": false
+ },
+ {
+  "name": "level_up",
+  "description": "Level up / milestone",
+  "seconds": 1.89,
+  "loop": false
+ }
+]
